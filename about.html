@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | Marvion Exim</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --primary: #d4af37;
+            --secondary: #1a2540;
+            --text: #1f2937;
+            --light: #f9fafb;
+            --border: #e5e7eb;
+            --white: #ffffff;
+        }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Montserrat', sans-serif; color: var(--text); background: var(--white); margin-top: 80px; }
+        h1, h2, h3, h4, h5, h6 { font-family: 'Playfair Display', serif; }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes slideInLeft { from { opacity: 0; transform: translateX(-50px); } to { opacity: 1; transform: translateX(0); } }
+        @keyframes slideInRight { from { opacity: 0; transform: translateX(50px); } to { opacity: 1; transform: translateX(0); } }
+        @keyframes scaleIn { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
+
+        body.loaded .fade-in { animation: fadeIn 0.8s ease-out forwards; }
+        body.loaded .slide-in-left { animation: slideInLeft 0.8s ease-out forwards; }
+        body.loaded .slide-in-right { animation: slideInRight 0.8s ease-out forwards; }
+        body.loaded .scale-in { animation: scaleIn 0.8s ease-out forwards; }
+        
+        .fade-in { opacity: 0; }
+        .slide-in-left { opacity: 0; }
+        .slide-in-right { opacity: 0; }
+        .scale-in { opacity: 0; }
+
+        /* NAVBAR */
+        nav {
+            position: fixed; width: 100%; top: 0; z-index: 50;
+            background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px);
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1); padding: 0.75rem 2rem;
+        }
+        .nav-container { display: flex; justify-content: space-between; align-items: center; max-width: 1400px; margin: 0 auto; }
+        .logo { width: 60px; height: 60px; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+        .logo img { width: 100%; height: 100%; object-fit: contain; transform: scale(1.2); }
+        .nav-links { display: flex; gap: 2rem; align-items: center; list-style: none; }
+        .nav-links a { text-decoration: none; font-size: 0.75rem; font-weight: 500; letter-spacing: 0.3em;
+            transition: color 0.3s; color: var(--text); text-transform: uppercase; }
+        .nav-links a:hover { color: var(--primary); }
+        .enquire-btn {
+            border: 1.5px solid var(--primary); color: var(--primary);
+            padding: 0.65rem 2rem; cursor: pointer; background: transparent;
+            font-size: 0.75rem; font-weight: 600; letter-spacing: 0.2em;
+            transition: all 0.4s ease; text-transform: uppercase;
+            font-family: 'Montserrat', sans-serif; position: relative; overflow: hidden;
+        }
+        .enquire-btn::before {
+            content: ''; position: absolute; top: 0; left: -100%;
+            width: 100%; height: 100%; background: var(--primary);
+            transition: left 0.4s ease; z-index: -1;
+        }
+        .enquire-btn:hover::before { left: 0; }
+        .enquire-btn:hover { color: white; border-color: var(--primary); }
+
+        /* PAGE HEADER */
+        .page-header {
+            height: 50vh; background: var(--secondary);
+            display: flex; align-items: center; justify-content: center;
+            color: white; text-align: center; position: relative; overflow: hidden;
+        }
+        .page-header::before {
+            content: ''; position: absolute; inset: 0;
+            background-image: linear-gradient(45deg, rgba(26, 37, 64, 0.8), rgba(26, 37, 64, 0.8)), 
+            url('https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&q=80');
+            background-size: cover; background-position: center; z-index: 0;
+        }
+        .page-header-content { position: relative; z-index: 1; }
+        .page-header-content h1 { font-size: 3.5rem; margin-bottom: 1rem; }
+
+        /* CONTENT */
+        section { padding: 5rem 2rem; max-width: 1400px; margin: 0 auto; }
+        .about-grid {
+            display: grid; grid-template-columns: 1fr 1fr;
+            gap: 4rem; align-items: center;
+        }
+        .about-grid h2 {
+            font-size: 2.5rem; color: var(--secondary);
+            margin-bottom: 1.5rem; letter-spacing: -0.01em;
+        }
+        .about-grid p {
+            color: #6b7280; line-height: 1.8;
+            margin-bottom: 1.5rem; font-weight: 300; font-size: 1.05rem;
+        }
+        .divider { width: 80px; height: 3px; background: var(--primary); margin-bottom: 2rem; }
+        .vision-mission {
+            display: grid; grid-template-columns: 1fr 1fr;
+            gap: 2rem; margin-top: 4rem;
+        }
+        .vision-card, .mission-card {
+            background: var(--white); padding: 2rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            border-top: 4px solid var(--primary);
+            transition: transform 0.3s;
+        }
+        .mission-card { border-top-color: var(--secondary); }
+        .vision-card:hover, .mission-card:hover { transform: translateY(-5px); }
+        .vision-card h3, .mission-card h3 {
+            font-size: 1.8rem; color: var(--secondary);
+            margin-bottom: 1rem; letter-spacing: -0.01em;
+        }
+        .vision-card p, .mission-card p {
+            color: #6b7280; line-height: 1.7; font-weight: 300;
+        }
+        .about-image { height: 400px; background: #ddd; border: 1px solid var(--border); }
+
+        @media (max-width: 768px) {
+            .about-grid { grid-template-columns: 1fr; }
+            .vision-mission { grid-template-columns: 1fr; }
+        }
+
+        /* FOOTER */
+        footer { background: var(--white); border-top: 1px solid var(--border);
+            padding: 2rem; text-align: center; color: #6b7280; font-size: 0.9rem; }
+    </style>
+</head>
+<body>
+    <!-- NAVBAR -->
+    <nav>
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <img src="https://i.ibb.co/cKWxJgmH/m-removebg-preview.png" alt="Marvion Exim Logo">
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="products.html">Products</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><button class="enquire-btn" onclick="document.location.href='contact.html'">Enquire Now</button></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- PAGE HEADER -->
+    <div class="page-header">
+        <div class="page-header-content fade-in">
+            <h1>About Marvion Exim</h1>
+        </div>
+    </div>
+
+    <!-- STORY -->
+    <section>
+        <div class="about-grid">
+            <div class="slide-in-left">
+                <h2>The Art of Global Trade</h2>
+                <div class="divider"></div>
+                <p>Marvion Exim stands at the forefront of international trade and manufacturing, bridging the gap between premium Indian craftsmanship and global demand. With headquarters in Morbi, the ceramic capital of India, we have expanded our horizon to encompass a diverse portfolio of high-quality products.</p>
+                <p>Our journey began with a simple vision: to deliver excellence without compromise. Today, that vision has transformed into a global network of trust, innovation, and reliability. From state-of-the-art ceramic surfaces to essential industrial materials, every product that bears our name is a testament to our commitment to quality.</p>
+                <p>We don't just export products; we export value, culture, and the promise of durability. Our rigorous quality control measures and streamlined logistics ensure that our partners across 50+ countries receive nothing but the best.</p>
+            </div>
+            <div class="about-image slide-in-right"></div>
+        </div>
+    </section>
+
+    <!-- VISION & MISSION -->
+    <section style="background: #f9fafb;">
+        <div class="vision-mission">
+            <div class="vision-card scale-in">
+                <h3>Our Vision</h3>
+                <p>To be the undisputed global leader in the export and manufacturing sector, recognized for our integrity, innovation, and ability to anticipate and exceed the evolving needs of the international market.</p>
+            </div>
+            <div class="mission-card scale-in">
+                <h3>Our Mission</h3>
+                <p>To empower businesses worldwide by providing superior quality products, sustainable solutions, and seamless trade experiences, while fostering long-term relationships built on mutual growth and trust.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer style="padding: 3rem 2rem;">
+        <div style="max-width: 1400px; margin: 0 auto; text-align: center;">
+            <p style="font-size: 0.9rem; color: var(--primary); font-weight: 600; letter-spacing: 0.15em; margin-bottom: 1rem;">⚓ SHIPPING THE FUTURE</p>
+            <div style="display: flex; gap: 1rem; color: var(--primary); justify-content: center; margin-bottom: 1rem;">
+                <a href="#" style="text-decoration: none; color: inherit; transition: opacity 0.3s;">f</a>
+                <a href="#" style="text-decoration: none; color: inherit; transition: opacity 0.3s;">in</a>
+                <a href="#" style="text-decoration: none; color: inherit; transition: opacity 0.3s;">tw</a>
+            </div>
+            <p style="font-size: 0.85rem; color: #6b7280;">&copy; 2025 Marvion Exim. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // SCROLL ANIMATIONS
+        const observerOptions = {
+            threshold: 0.2,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animation = '';
+                    if (entry.target.classList.contains('fade-in')) {
+                        entry.target.style.animation = 'fadeIn 0.8s ease-out forwards';
+                    } else if (entry.target.classList.contains('slide-in-left')) {
+                        entry.target.style.animation = 'slideInLeft 0.8s ease-out forwards';
+                    } else if (entry.target.classList.contains('slide-in-right')) {
+                        entry.target.style.animation = 'slideInRight 0.8s ease-out forwards';
+                    } else if (entry.target.classList.contains('scale-in')) {
+                        entry.target.style.animation = 'scaleIn 0.8s ease-out forwards';
+                    }
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in, .slide-in-left, .slide-in-right, .scale-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // PAGE LOAD ANIMATION
+        window.addEventListener('load', function() {
+            document.body.classList.add('loaded');
+        });
+    </script>
+</body>
+</html>

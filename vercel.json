@@ -1,0 +1,5 @@
+{
+  "buildCommand": "bash build.sh",
+  "outputDirectory": "client/dist",
+  "framework": "react"
+}

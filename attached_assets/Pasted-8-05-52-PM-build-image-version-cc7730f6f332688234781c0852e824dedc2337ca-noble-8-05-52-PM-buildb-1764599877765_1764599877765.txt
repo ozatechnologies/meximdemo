@@ -1,0 +1,110 @@
+8:05:52 PM: build-image version: cc7730f6f332688234781c0852e824dedc2337ca (noble)
+8:05:52 PM: buildbot version: cc7730f6f332688234781c0852e824dedc2337ca
+8:05:52 PM: Fetching cached dependencies
+8:05:52 PM: Starting to download cache of 68.7MB (Last modified: 2025-12-01 14:35:11 +0000 UTC)
+8:05:53 PM: Finished downloading cache in 268ms
+8:05:53 PM: Starting to extract cache
+8:05:53 PM: Finished extracting cache in 89ms
+8:05:53 PM: Finished fetching cache in 539ms
+8:05:53 PM: Starting to prepare the repo for build
+8:05:53 PM: Preparing Git Reference refs/heads/main
+8:05:54 PM: Custom publish path detected. Proceeding with the specified path: 'client/dist'
+8:05:54 PM: Custom build command detected. Proceeding with the specified command: 'cd client && npm run build'
+8:05:55 PM: Starting to install dependencies
+8:05:56 PM: Downloading and installing node v20.19.6...
+8:05:56 PM: Downloading https://nodejs.org/dist/v20.19.6/node-v20.19.6-linux-x64.tar.xz...
+8:05:57 PM: Computing checksum with sha256sum
+8:05:57 PM: Checksums matched!
+8:05:59 PM: Now using node v20.19.6 (npm v10.8.2)
+8:05:59 PM: Enabling Node.js Corepack
+8:05:59 PM: Started restoring cached build plugins
+8:05:59 PM: Finished restoring cached build plugins
+8:05:59 PM: Started restoring cached corepack dependencies
+8:05:59 PM: Finished restoring cached corepack dependencies
+8:05:59 PM: No npm workspaces detected
+8:05:59 PM: Started restoring cached node modules
+8:05:59 PM: Finished restoring cached node modules
+8:05:59 PM: Installing npm packages using npm version 10.8.2
+8:06:02 PM: npm warn deprecated @esbuild-kit/esm-loader@2.6.5: Merged into tsx: https://tsx.is
+8:06:02 PM: npm warn deprecated @esbuild-kit/core-utils@3.3.2: Merged into tsx: https://tsx.is
+8:06:05 PM: added 442 packages in 6s
+8:06:05 PM: npm packages installed
+8:06:05 PM: Successfully installed dependencies
+8:06:05 PM: Starting build script
+8:06:06 PM: Detected 1 framework(s)
+8:06:06 PM: "vite" at version "7.1.12"
+8:06:06 PM: Section completed: initializing
+8:06:08 PM: ​
+8:06:08 PM: Netlify Build                                                 
+8:06:08 PM: ────────────────────────────────────────────────────────────────
+8:06:08 PM: ​
+8:06:08 PM: ❯ Version
+8:06:08 PM:   @netlify/build 35.5.2
+8:06:08 PM: ​
+8:06:08 PM: ❯ Flags
+8:06:08 PM:   accountId: 692da5edf48d45aad4a8f928
+8:06:08 PM:   baseRelDir: true
+8:06:08 PM:   buildId: 692da7c5e33d1db12ff89e57
+8:06:08 PM:   deployId: 692da7c5e33d1db12ff89e59
+8:06:08 PM: ​
+8:06:08 PM: ❯ Current directory
+8:06:08 PM:   /opt/build/repo
+8:06:08 PM: ​
+8:06:08 PM: ❯ Config file
+8:06:08 PM:   /opt/build/repo/netlify.toml
+8:06:08 PM: ​
+8:06:08 PM: ❯ Context
+8:06:08 PM:   production
+8:06:08 PM: ​
+8:06:08 PM: build.command from netlify.toml                               
+8:06:08 PM: ────────────────────────────────────────────────────────────────
+8:06:08 PM: ​
+8:06:08 PM: $ cd client && npm run build
+8:06:08 PM: > rest-express@1.0.0 build
+8:06:08 PM: > tsx script/build.ts
+8:06:08 PM: node:internal/modules/run_main:123
+8:06:08 PM:     triggerUncaughtException(
+8:06:08 PM:     ^
+8:06:08 PM: Error [ERR_MODULE_NOT_FOUND]: Cannot find module '/opt/build/repo/script/build.ts' imported from /opt/build/repo/
+8:06:08 PM:     at finalizeResolution (node:internal/modules/esm/resolve:283:11)
+8:06:08 PM:     at moduleResolve (node:internal/modules/esm/resolve:952:10)
+8:06:08 PM:     at defaultResolve (node:internal/modules/esm/resolve:1188:11)
+8:06:08 PM:     at nextResolve (node:internal/modules/esm/hooks:864:28)
+8:06:08 PM:     at resolveBase (file:///opt/build/repo/node_modules/tsx/dist/esm/index.mjs?1764599768614:2:3744)
+8:06:08 PM:     at resolveDirectory (file:///opt/build/repo/node_modules/tsx/dist/esm/index.mjs?1764599768614:2:4243)
+8:06:08 PM:     at resolveTsPaths (file:///opt/build/repo/node_modules/tsx/dist/esm/index.mjs?1764599768614:2:4984)
+8:06:08 PM:     at resolve (file:///opt/build/repo/node_modules/tsx/dist/esm/index.mjs?1764599768614:2:5361)
+8:06:08 PM:     at nextResolve (node:internal/modules/esm/hooks:864:28)
+8:06:08 PM:     at Hooks.resolve (node:internal/modules/esm/hooks:306:30) {
+8:06:08 PM:   code: 'ERR_MODULE_NOT_FOUND',
+8:06:08 PM:   url: 'file:///opt/build/repo/script/build.ts'
+8:06:08 PM: }
+8:06:08 PM: Node.js v20.19.6
+8:06:08 PM: ​
+8:06:08 PM: "build.command" failed                                        
+8:06:08 PM: ────────────────────────────────────────────────────────────────
+8:06:08 PM: ​
+8:06:08 PM:   Error message
+8:06:08 PM:   Command failed with exit code 1: cd client && npm run build (https://ntl.fyi/exit-code-1)
+8:06:08 PM: ​
+8:06:08 PM:   Error location
+8:06:08 PM:   In build.command from netlify.toml:
+8:06:08 PM:   cd client && npm run build
+8:06:08 PM: ​
+8:06:08 PM:   Resolved config
+8:06:08 PM:   build:
+8:06:08 PM:     command: cd client && npm run build
+8:06:08 PM:     commandOrigin: config
+8:06:08 PM:     environment:
+8:06:08 PM:       - NODE_VERSION
+8:06:08 PM:     publish: /opt/build/repo/client/dist
+8:06:08 PM:     publishOrigin: config
+8:06:08 PM:   redirects:
+8:06:09 PM: Failed during stage 'building site': Build script returned non-zero exit code: 2 (https://ntl.fyi/exit-code-2)
+8:06:09 PM:     - from: /*
+      status: 200
+      to: /index.html
+  redirectsOrigin: config
+8:06:09 PM: Build failed due to a user error: Build script returned non-zero exit code: 2
+8:06:09 PM: Failing build: Failed to build site
+8:06:09 PM: Finished processing build request in 16.6s

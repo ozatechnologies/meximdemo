@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products | Marvion Exim</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --primary: #d4af37;
+            --secondary: #1a2540;
+            --text: #1f2937;
+            --light: #f9fafb;
+            --border: #e5e7eb;
+            --white: #ffffff;
+        }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Montserrat', sans-serif; color: var(--text); background: var(--white); margin-top: 80px; }
+        h1, h2, h3, h4, h5, h6 { font-family: 'Playfair Display', serif; }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes slideInLeft { from { opacity: 0; transform: translateX(-50px); } to { opacity: 1; transform: translateX(0); } }
+        @keyframes slideInRight { from { opacity: 0; transform: translateX(50px); } to { opacity: 1; transform: translateX(0); } }
+        @keyframes scaleIn { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
+
+        body.loaded .fade-in { animation: fadeIn 0.8s ease-out forwards; }
+        body.loaded .slide-in-left { animation: slideInLeft 0.8s ease-out forwards; }
+        body.loaded .slide-in-right { animation: slideInRight 0.8s ease-out forwards; }
+        body.loaded .scale-in { animation: scaleIn 0.8s ease-out forwards; }
+        
+        .fade-in { opacity: 0; }
+        .slide-in-left { opacity: 0; }
+        .slide-in-right { opacity: 0; }
+        .scale-in { opacity: 0; }
+
+        /* NAVBAR */
+        nav {
+            position: fixed; width: 100%; top: 0; z-index: 50;
+            background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px);
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1); padding: 0.75rem 2rem;
+        }
+        .nav-container { display: flex; justify-content: space-between; align-items: center; max-width: 1400px; margin: 0 auto; }
+        .logo { width: 60px; height: 60px; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+        .logo img { width: 100%; height: 100%; object-fit: contain; transform: scale(1.2); }
+        .nav-links { display: flex; gap: 2rem; align-items: center; list-style: none; }
+        .nav-links a { text-decoration: none; font-size: 0.75rem; font-weight: 500; letter-spacing: 0.3em;
+            transition: color 0.3s; color: var(--text); text-transform: uppercase; }
+        .nav-links a:hover { color: var(--primary); }
+        .enquire-btn {
+            border: 1.5px solid var(--primary); color: var(--primary);
+            padding: 0.65rem 2rem; cursor: pointer; background: transparent;
+            font-size: 0.75rem; font-weight: 600; letter-spacing: 0.2em;
+            transition: all 0.4s ease; text-transform: uppercase;
+            font-family: 'Montserrat', sans-serif; position: relative; overflow: hidden;
+        }
+        .enquire-btn::before {
+            content: ''; position: absolute; top: 0; left: -100%;
+            width: 100%; height: 100%; background: var(--primary);
+            transition: left 0.4s ease; z-index: -1;
+        }
+        .enquire-btn:hover::before { left: 0; }
+        .enquire-btn:hover { color: white; border-color: var(--primary); }
+
+        /* HERO PRODUCTS */
+        .hero-products {
+            height: 50vh; position: relative; display: flex;
+            align-items: center; justify-content: center;
+            color: white; text-align: center; overflow: hidden;
+        }
+        .hero-products::before {
+            content: ''; position: absolute; inset: 0;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%); z-index: 0;
+        }
+        .hero-products video {
+            position: absolute; width: 100%; height: 100%;
+            object-fit: cover; opacity: 0.3; z-index: 1;
+        }
+        .hero-products::after {
+            content: ''; position: absolute; inset: 0;
+            background: rgba(0, 0, 0, 0.5); z-index: 1;
+        }
+        .hero-products-content { position: relative; z-index: 10; }
+        .page-header-content h1 { font-size: 3.5rem; margin-bottom: 1rem; }
+        .page-header-content p { font-size: 1.2rem; color: rgba(255, 255, 255, 0.8); font-weight: 300; }
+
+        /* CONTENT */
+        section { padding: 4rem 2rem; max-width: 1400px; margin: 0 auto; }
+        .section-header { text-align: center; margin-bottom: 3rem; }
+        .section-label {
+            color: var(--primary); font-size: 0.75rem;
+            font-weight: 600; letter-spacing: 0.2rem;
+            text-transform: uppercase; margin-bottom: 0.5rem; display: block;
+        }
+        .section-title { font-size: 2.5rem; color: var(--secondary); margin-bottom: 1rem; letter-spacing: -0.01em; }
+        .divider { width: 80px; height: 3px; background: var(--primary); margin: 1.5rem auto 0; }
+
+        .products-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem; margin-bottom: 4rem;
+        }
+        .product-card {
+            background: var(--light); overflow: hidden;
+            cursor: pointer; transition: all 0.3s;
+            border: 1px solid var(--border); position: relative;
+        }
+        .product-card:hover { transform: translateY(-5px); box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1); }
+        .product-image {
+            width: 100%; height: 250px;
+            background: linear-gradient(135deg, #ddd, #e5e7eb);
+            display: flex; align-items: center; justify-content: center;
+            overflow: hidden; position: relative;
+        }
+        .product-image img { width: 100%; height: 100%; object-fit: cover; }
+        .product-overlay {
+            position: absolute; inset: 0;
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.95), rgba(26, 37, 64, 0.95));
+            display: flex; align-items: center; justify-content: center;
+            padding: 2rem; text-align: center;
+            opacity: 0; transition: opacity 0.4s ease;
+            z-index: 10;
+        }
+        .product-card:hover .product-overlay { opacity: 1; }
+        .product-overlay-text {
+            color: white; font-size: 0.95rem;
+            line-height: 1.6; font-weight: 300;
+        }
+        .product-info { padding: 1.5rem; }
+        .product-category {
+            color: var(--primary); font-size: 0.75rem;
+            font-weight: 600; letter-spacing: 0.1rem;
+            text-transform: uppercase; margin-bottom: 0.5rem; display: block;
+        }
+        .product-title { font-size: 1.3rem; color: var(--secondary);
+            margin-bottom: 0.5rem; font-weight: 600; letter-spacing: -0.01em; }
+        .product-description { font-size: 0.9rem; color: #6b7280;
+            line-height: 1.6; font-weight: 300; }
+
+        @media (max-width: 768px) {
+            .products-grid { grid-template-columns: 1fr; }
+        }
+
+        /* FOOTER */
+        footer { background: var(--white); border-top: 1px solid var(--border);
+            padding: 2rem; text-align: center; color: #6b7280; font-size: 0.9rem; }
+    </style>
+</head>
+<body>
+    <!-- NAVBAR -->
+    <nav>
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <img src="https://i.ibb.co/cKWxJgmH/m-removebg-preview.png" alt="Marvion Exim Logo">
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="products.html">Products</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><button class="enquire-btn" onclick="document.location.href='contact.html'">Enquire Now</button></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- HERO WITH VIDEO -->
+    <section class="hero-products">
+        <video autoplay loop muted playsinline preload="metadata">
+            <source src="https://www.mudraglobal.com/wp-content/uploads/2020/12/16september40secsvideo-low-size.mp4" type="video/mp4">
+        </video>
+        <div class="hero-products-content">
+            <div class="page-header-content fade-in">
+                <h1>Our Collections</h1>
+                <p>Discover our comprehensive range of premium products</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ALL PRODUCTS -->
+    <section>
+        <div class="section-header fade-in">
+            <span class="section-label">Complete Range</span>
+            <h2 class="section-title">All Products</h2>
+            <div class="divider"></div>
+        </div>
+        
+        <!-- CATEGORY 1: CERAMIC SOLUTIONS -->
+        <h3 class="fade-in" style="font-size: 1.5rem; color: var(--secondary); margin: 3rem 0 1.5rem 0; letter-spacing: -0.01em;">Ceramic & Bathroom Solutions</h3>
+        <div class="products-grid fade-in" id="products-grid-1">
+            <div class="product-card fade-in">
+                <div class="product-image"><img src="attached_assets/generated_images/vitrified_tiles_product_shot.png" alt="Vitrified Tiles"><div class="product-overlay"><div class="product-overlay-text">High-strength, non-porous flooring tiles designed for superior durability and elegance.</div></div></div>
+                <div class="product-info"><span class="product-category">Premium Flooring</span><h3 class="product-title">Vitrified Tiles</h3><p class="product-description">Premium quality with lasting performance.</p></div>
+            </div>
+            <div class="product-card fade-in">
+                <div class="product-image"><img src="attached_assets/generated_images/roofing_tiles_product_shot.png" alt="Roofing Tiles"><div class="product-overlay"><div class="product-overlay-text">Weather-resistant roofing solutions combining aesthetic appeal with maximum protection.</div></div></div>
+                <div class="product-info"><span class="product-category">Exterior Protection</span><h3 class="product-title">Roofing Tiles</h3><p class="product-description">Durable and weather-resistant.</p></div>
+            </div>
+            <div class="product-card fade-in">
+                <div class="product-image"><img src="attached_assets/generated_images/sanitary_ware_product_shot.png" alt="Sanitaryware"><div class="product-overlay"><div class="product-overlay-text">Contemporary bathroom fixtures engineered for modern wellness spaces with ergonomic design.</div></div></div>
+                <div class="product-info"><span class="product-category">Bath & Wellness</span><h3 class="product-title">Sanitaryware</h3><p class="product-description">Ergonomic designs for modern bathrooms.</p></div>
+            </div>
+            <div class="product-card fade-in">
+                <div class="product-image"><img src="attached_assets/generated_images/bathroom_accessories_product_shot.png" alt="Bathroom Accessories"><div class="product-overlay"><div class="product-overlay-text">Premium chrome and steel fittings that complete your bathroom aesthetic elegantly.</div></div></div>
+                <div class="product-info"><span class="product-category">Finishing Touches</span><h3 class="product-title">Bathroom Accessories</h3><p class="product-description">Premium fittings to complete the look.</p></div>
+            </div>
+            <div class="product-card fade-in">
+                <div class="product-image"><img src="attached_assets/generated_images/crockery_product_shot.png" alt="Crockery"><div class="product-overlay"><div class="product-overlay-text">Fine bone china and ceramic tableware crafted for exquisite dining experiences.</div></div></div>
+                <div class="product-info"><span class="product-category">Dining Elegance</span><h3 class="product-title">Crockery</h3><p class="product-description">Fine bone china tableware.</p></div>
+            </div>
+            <div class="product-card fade-in">
+                <div class="product-image"><img src="attached_assets/generated_images/louvers_panel_product_shot.png" alt="Louvers Panel"><div class="product-overlay"><div class="product-overlay-text">Modern ventilation and privacy panels balancing architectural aesthetics with function.</div></div></div>
+                <div class="product-info"><span class="product-category">Architectural</span><h3 class="product-title">Louvers Panel</h3><p class="product-description">Modern ventilation solutions.</p></div>
+            </div>
+        </div>
+
+        <!-- CATEGORY 2: INDUSTRIAL SOLUTIONS -->
+        <h3 class="fade-in" style="font-size: 1.5rem; color: var(--secondary); margin: 3rem 0 1.5rem 0; letter-spacing: -0.01em;">Industrial Solutions</h3>
+        <div class="products-grid fade-in" id="products-grid-2">
+            <div class="product-card fade-in">
+                <div class="product-image"><img src="attached_assets/generated_images/tiles_chemical_product_shot.png" alt="Tiles Chemical"><div class="product-overlay"><div class="product-overlay-text">Advanced adhesives and grouts specifically formulated for lasting bonds in installations.</div></div></div>
+                <div class="product-info"><span class="product-category">Installation Solutions</span><h3 class="product-title">Tiles Chemical</h3><p class="product-description">Advanced adhesives and grouts.</p></div>
+            </div>
+            <div class="product-card fade-in">
+                <div class="product-image"><img src="attached_assets/generated_images/frp_manhole_cover_product_shot.png" alt="FRP Manhole Cover"><div class="product-overlay"><div class="product-overlay-text">Lightweight fiberglass-reinforced polymer covers offering superior corrosion resistance.</div></div></div>
+                <div class="product-info"><span class="product-category">Infrastructure</span><h3 class="product-title">FRP Manhole Cover</h3><p class="product-description">Corrosion-resistant utility covers.</p></div>
+            </div>
+            <div class="product-card fade-in">
+                <div class="product-image"><img src="attached_assets/generated_images/aluminium_composite_panel_product_shot.png" alt="Aluminium Composite Panel"><div class="product-overlay"><div class="product-overlay-text">Sleek composite panels for modern building exteriors combining durability and appeal.</div></div></div>
+                <div class="product-info"><span class="product-category">Modern Cladding</span><h3 class="product-title">Aluminium Composite Panel</h3><p class="product-description">Contemporary building exteriors.</p></div>
+            </div>
+            <div class="product-card fade-in">
+                <div class="product-image"><img src="attached_assets/generated_images/synthetic_organic_colouring_matter_pigment_product_shot.png" alt="Synthetic Organic Pigment"><div class="product-overlay"><div class="product-overlay-text">Vibrant synthetic coloring agents for industrial and consumer applications.</div></div></div>
+                <div class="product-info"><span class="product-category">Color Solutions</span><h3 class="product-title">Synthetic Organic Pigments</h3><p class="product-description">Vibrant coloring agents.</p></div>
+            </div>
+        </div>
+
+        <!-- CATEGORY 3: PACKAGING & STORAGE -->
+        <h3 class="fade-in" style="font-size: 1.5rem; color: var(--secondary); margin: 3rem 0 1.5rem 0; letter-spacing: -0.01em;">Packaging & Storage Solutions</h3>
+        <div class="products-grid fade-in" id="products-grid-3">
+            <div class="product-card fade-in">
+                <div class="product-image"><img src="attached_assets/generated_images/woven_polypropylene_bulk_bags_product_shot.png" alt="Woven Polypropylene Bulk Bags"><div class="product-overlay"><div class="product-overlay-text">Heavy-duty flexible bulk container bags engineered for safe transport of materials globally.</div></div></div>
+                <div class="product-info"><span class="product-category">Bulk Transport</span><h3 class="product-title">Woven PP Bulk Bags</h3><p class="product-description">Heavy-duty FIBC bags.</p></div>
+            </div>
+            <div class="product-card fade-in">
+                <div class="product-image"><img src="attached_assets/generated_images/polypropylene_corrugated_sheets_product_shot.png" alt="Polypropylene Corrugated Sheets"><div class="product-overlay"><div class="product-overlay-text">Lightweight and moisture-resistant corrugated sheets ideal for protective packaging.</div></div></div>
+                <div class="product-info"><span class="product-category">Protective Sheets</span><h3 class="product-title">PP Corrugated Sheets</h3><p class="product-description">Moisture-resistant packaging.</p></div>
+            </div>
+            <div class="product-card fade-in">
+                <div class="product-image"><img src="attached_assets/generated_images/disposable_tableware_product_shot.png" alt="Disposable Tableware"><div class="product-overlay"><div class="product-overlay-text">Sustainable and eco-friendly dining solutions perfect for events and catering.</div></div></div>
+                <div class="product-info"><span class="product-category">Eco-Friendly</span><h3 class="product-title">Disposable Tableware</h3><p class="product-description">Sustainable dining solutions.</p></div>
+            </div>
+        </div>
+
+        <!-- CATEGORY 4: FOOD & AGRICULTURE -->
+        <h3 class="fade-in" style="font-size: 1.5rem; color: var(--secondary); margin: 3rem 0 1.5rem 0; letter-spacing: -0.01em;">Food & Agriculture</h3>
+        <div class="products-grid fade-in" id="products-grid-4">
+            <div class="product-card fade-in">
+                <div class="product-image"><img src="attached_assets/generated_images/indian_rice_product_shot.png" alt="Indian Rice"><div class="product-overlay"><div class="product-overlay-text">Premium Basmati and non-Basmati varieties sourced from India's finest regions.</div></div></div>
+                <div class="product-info"><span class="product-category">Premium Grains</span><h3 class="product-title">India's Rice</h3><p class="product-description">Premium Basmati varieties.</p></div>
+            </div>
+            <div class="product-card fade-in">
+                <div class="product-image"><img src="attached_assets/generated_images/indian_spices_product_shot.png" alt="Indian Spices"><div class="product-overlay"><div class="product-overlay-text">Hand-picked authentic Indian spices delivering rich flavors and aromatic excellence.</div></div></div>
+                <div class="product-info"><span class="product-category">Authentic Spices</span><h3 class="product-title">India's Spice</h3><p class="product-description">Hand-picked Indian spices.</p></div>
+            </div>
+            <div class="product-card fade-in">
+                <div class="product-image"><img src="attached_assets/generated_images/fish_protein_powder_product_shot.png" alt="Fish Protein Powder"><div class="product-overlay"><div class="product-overlay-text">Nutritious food-grade protein supplement derived from premium fish sources.</div></div></div>
+                <div class="product-info"><span class="product-category">Food Grade</span><h3 class="product-title">Fish Protein Powder</h3><p class="product-description">Nutritious protein supplement.</p></div>
+            </div>
+            <div class="product-card fade-in">
+                <div class="product-image"><img src="attached_assets/generated_images/high_protein_fish_meal_product_shot.png" alt="High Protein Fish Meal"><div class="product-overlay"><div class="product-overlay-text">Premium feed-grade protein meal for livestock and aquaculture nutrition.</div></div></div>
+                <div class="product-info"><span class="product-category">Animal Feed</span><h3 class="product-title">High Protein Fish Meal</h3><p class="product-description">Premium animal feed.</p></div>
+            </div>
+        </div>
+
+        <!-- CATEGORY 5: HERITAGE & CRAFTS -->
+        <h3 class="fade-in" style="font-size: 1.5rem; color: var(--secondary); margin: 3rem 0 1.5rem 0; letter-spacing: -0.01em;">Heritage & Crafts</h3>
+        <div class="products-grid fade-in" id="products-grid-5">
+            <div class="product-card fade-in">
+                <div class="product-image"><img src="attached_assets/generated_images/handicraft_products_product_shot.png" alt="Handicraft Products"><div class="product-overlay"><div class="product-overlay-text">Traditional Indian handicrafts showcasing centuries of artistry and cultural heritage.</div></div></div>
+                <div class="product-info"><span class="product-category">Cultural Heritage</span><h3 class="product-title">Handicraft Products</h3><p class="product-description">Traditional Indian artistry.</p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer style="padding: 3rem 2rem;">
+        <div style="max-width: 1400px; margin: 0 auto; text-align: center;">
+            <p class="fade-in" style="font-size: 0.9rem; color: var(--primary); font-weight: 600; letter-spacing: 0.15em; margin-bottom: 1rem;">⚓ SHIPPING THE FUTURE</p>
+            <div class="fade-in" style="display: flex; gap: 1rem; color: var(--primary); justify-content: center; margin-bottom: 1rem;">
+                <a href="#" style="text-decoration: none; color: inherit; transition: opacity 0.3s;">f</a>
+                <a href="#" style="text-decoration: none; color: inherit; transition: opacity 0.3s;">in</a>
+                <a href="#" style="text-decoration: none; color: inherit; transition: opacity 0.3s;">tw</a>
+            </div>
+            <p class="fade-in" style="font-size: 0.85rem; color: #6b7280;">&copy; 2025 Marvion Exim. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // SCROLL ANIMATIONS
+        const observerOptions = {
+            threshold: 0.2,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animation = '';
+                    if (entry.target.classList.contains('fade-in')) {
+                        entry.target.style.animation = 'fadeIn 0.8s ease-out forwards';
+                    } else if (entry.target.classList.contains('slide-in-left')) {
+                        entry.target.style.animation = 'slideInLeft 0.8s ease-out forwards';
+                    } else if (entry.target.classList.contains('slide-in-right')) {
+                        entry.target.style.animation = 'slideInRight 0.8s ease-out forwards';
+                    } else if (entry.target.classList.contains('scale-in')) {
+                        entry.target.style.animation = 'scaleIn 0.8s ease-out forwards';
+                    }
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in, .slide-in-left, .slide-in-right, .scale-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // PAGE LOAD ANIMATION
+        window.addEventListener('load', function() {
+            document.body.classList.add('loaded');
+        });
+
+        // STAGGER PRODUCT CARDS
+        const productCards = document.querySelectorAll('.product-card');
+        productCards.forEach((card, index) => {
+            card.style.animationDelay = `${index * 0.08}s`;
+        });
+    </script>
+</body>
+</html>

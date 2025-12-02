@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta property="og:title" content="Marvion Exim - Premium Import Export & Manufacturing">
+    <meta property="og:description" content="Global leaders in premium manufacturing and international trade.">
+    <title>Marvion Exim | Premium Import Export & Manufacturing</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --primary: #d4af37;
+            --secondary: #1a2540;
+            --text: #1f2937;
+            --light: #f9fafb;
+            --border: #e5e7eb;
+            --white: #ffffff;
+        }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Montserrat', sans-serif; color: var(--text); background: var(--white); }
+        h1, h2, h3, h4, h5, h6 { font-family: 'Playfair Display', serif; }
+
+        @keyframes slideUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes slideDown { from { opacity: 1; transform: translateY(0); } to { opacity: 0; transform: translateY(-30px); } }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes slideInLeft { from { opacity: 0; transform: translateX(-50px); } to { opacity: 1; transform: translateX(0); } }
+        @keyframes slideInRight { from { opacity: 0; transform: translateX(50px); } to { opacity: 1; transform: translateX(0); } }
+        @keyframes scaleIn { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
+
+        body.loaded .fade-in { animation: fadeIn 0.8s ease-out forwards; }
+        body.loaded .slide-in-left { animation: slideInLeft 0.8s ease-out forwards; }
+        body.loaded .slide-in-right { animation: slideInRight 0.8s ease-out forwards; }
+        body.loaded .scale-in { animation: scaleIn 0.8s ease-out forwards; }
+        
+        .fade-in { opacity: 0; }
+        .slide-in-left { opacity: 0; }
+        .slide-in-right { opacity: 0; }
+        .scale-in { opacity: 0; }
+
+        /* NAVBAR */
+        nav {
+            position: fixed; width: 100%; top: 0; z-index: 50;
+            transition: all 0.5s ease; padding: 1.5rem 2rem; background: transparent;
+        }
+        nav.scrolled {
+            background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px);
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1); padding: 0.75rem 2rem;
+        }
+        .nav-container { display: flex; justify-content: space-between; align-items: center; max-width: 1400px; margin: 0 auto; }
+        .logo { width: 60px; height: 60px; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+        .logo img { width: 100%; height: 100%; object-fit: contain; transform: scale(1.5); }
+        nav.scrolled .logo img { transform: scale(1.2); }
+        .nav-links { display: flex; gap: 2rem; align-items: center; list-style: none; }
+        .nav-links a { text-decoration: none; font-size: 0.75rem; font-weight: 500; letter-spacing: 0.3em;
+            transition: color 0.3s; color: rgba(255, 255, 255, 0.9); text-transform: uppercase; }
+        nav.scrolled .nav-links a { color: var(--text); }
+        .nav-links a:hover { color: var(--primary); }
+        
+        /* ENQUIRE BUTTON - ELEGANT */
+        .enquire-btn {
+            border: 1.5px solid rgba(255, 255, 255, 0.6); color: white;
+            padding: 0.65rem 2rem; cursor: pointer; background: transparent;
+            font-size: 0.75rem; font-weight: 600; letter-spacing: 0.2em;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            text-transform: uppercase; font-family: 'Montserrat', sans-serif;
+            position: relative; overflow: hidden;
+        }
+        .enquire-btn::before {
+            content: ''; position: absolute; top: 0; left: -100%;
+            width: 100%; height: 100%; background: var(--primary);
+            transition: left 0.4s ease; z-index: -1;
+        }
+        .enquire-btn:hover::before { left: 0; }
+        .enquire-btn:hover { color: white; border-color: var(--primary); }
+        
+        nav.scrolled .enquire-btn {
+            border-color: var(--primary); color: var(--primary);
+        }
+        nav.scrolled .enquire-btn:hover { color: white; }
+
+        @media (max-width: 768px) { .nav-links { display: none; } }
+
+        /* HERO */
+        .hero {
+            height: 100vh; position: relative; display: flex;
+            align-items: center; justify-content: center;
+            overflow: hidden; color: white; background: #000;
+        }
+        .hero::before {
+            content: ''; position: absolute; inset: 0;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%); z-index: 0;
+        }
+        .hero video {
+            position: absolute; width: 100%; height: 100%;
+            object-fit: cover; opacity: 0.3; z-index: 1;
+        }
+        .hero::after {
+            content: ''; position: absolute; inset: 0;
+            background: rgba(0, 0, 0, 0.5); z-index: 1;
+        }
+        .hero-content {
+            position: relative; z-index: 10; text-align: center;
+            width: 100%; padding: 0 2rem;
+        }
+        .hero-wrapper {
+            max-width: 900px; margin: 0 auto;
+            min-height: 500px; display: flex;
+            flex-direction: column; justify-content: center; align-items: center;
+        }
+        .hero-badge {
+            display: inline-block; border: 1px solid rgba(255, 255, 255, 0.3);
+            padding: 0.6rem 1.2rem; background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px); font-size: 0.75rem;
+            letter-spacing: 0.2em; margin-bottom: 1.5rem;
+            text-transform: uppercase; color: var(--primary);
+            font-weight: 500; border-radius: 50px;
+            animation: slideUp 0.8s ease-out;
+        }
+
+        .carousel-wrapper {
+            position: relative; width: 100%;
+            height: 280px; margin-bottom: 2rem;
+            display: flex; align-items: center;
+            justify-content: center;
+        }
+        .carousel-item {
+            position: absolute; width: 100%;
+            opacity: 0; pointer-events: none;
+            text-align: center; transition: opacity 0.8s ease-out;
+        }
+        .carousel-item.active {
+            opacity: 1; pointer-events: auto;
+            animation: slideUp 0.8s ease-out forwards;
+        }
+        .carousel-item h1 {
+            font-size: clamp(2.5rem, 8vw, 4.5rem);
+            font-weight: 500; line-height: 1.2;
+            margin: 0 0 1rem 0; letter-spacing: -0.02em;
+        }
+        .carousel-item p {
+            font-size: clamp(1rem, 2vw, 1.3rem);
+            font-weight: 300; color: rgba(255, 255, 255, 0.8);
+            max-width: 700px; margin: 0 auto;
+            line-height: 1.6; letter-spacing: 0.3px;
+        }
+
+        .hero-buttons {
+            display: flex; gap: 1rem;
+            justify-content: center; flex-wrap: wrap;
+            animation: slideUp 0.8s ease-out 0.3s both;
+        }
+        .btn {
+            padding: 1rem 2.5rem; font-size: 0.85rem;
+            font-weight: 600; letter-spacing: 0.15em;
+            text-transform: uppercase; border: none;
+            cursor: pointer; transition: all 0.3s ease;
+            text-decoration: none; display: inline-block;
+            font-family: 'Montserrat', sans-serif;
+        }
+        .btn-primary {
+            background: var(--primary); color: white;
+        }
+        .btn-primary:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.3);
+        }
+        .btn-secondary {
+            background: transparent; border: 2px solid white; color: white;
+        }
+        .btn-secondary:hover {
+            background: white; color: var(--text); transform: scale(1.05);
+        }
+
+        .progress-indicators {
+            position: absolute; bottom: 40px; left: 50%;
+            transform: translateX(-50%); display: flex;
+            gap: 0.75rem; z-index: 20;
+        }
+        .progress-dot {
+            height: 2px; border-radius: 1px; cursor: pointer;
+            transition: all 0.5s ease;
+            background: rgba(255, 255, 255, 0.3); width: 24px;
+        }
+        .progress-dot.active {
+            background: var(--primary); width: 48px;
+        }
+
+        /* SECTIONS */
+        section { padding: 5rem 2rem; max-width: 1400px; margin: 0 auto; }
+        .section-label {
+            color: var(--primary); font-size: 0.75rem;
+            font-weight: 600; letter-spacing: 0.3em;
+            text-transform: uppercase; margin-bottom: 0.5rem; display: block;
+        }
+        .section-title {
+            font-size: clamp(2rem, 5vw, 3rem);
+            color: var(--secondary); margin-bottom: 1rem;
+            font-weight: 600; letter-spacing: -0.01em;
+        }
+
+        /* ABOUT */
+        .about-container {
+            display: grid; grid-template-columns: 1fr 1fr;
+            gap: 4rem; align-items: center;
+        }
+        .about-content h2 {
+            font-size: 2rem; margin-bottom: 1rem;
+            color: var(--secondary); letter-spacing: -0.01em;
+        }
+        .about-content p {
+            color: #6b7280; line-height: 1.8;
+            margin-bottom: 1.5rem; font-weight: 300; font-size: 1rem;
+        }
+        .stats {
+            display: grid; grid-template-columns: repeat(4, 1fr);
+            gap: 2rem; margin-top: 3rem; border-top: 1px solid var(--border);
+            padding-top: 2rem;
+        }
+        .stat { text-align: center; }
+        .stat-number {
+            font-size: 2.5rem; font-weight: 700;
+            color: var(--secondary); letter-spacing: -0.01em;
+        }
+        .stat-label {
+            font-size: 0.75rem; text-transform: uppercase;
+            letter-spacing: 0.1rem; color: #9ca3af;
+            margin-top: 0.5rem; font-weight: 500;
+        }
+
+        @media (max-width: 768px) {
+            .about-container { grid-template-columns: 1fr; }
+            .stats { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        /* PRODUCTS */
+        .section-header { text-align: center; margin-bottom: 4rem; }
+        .products-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+        .product-card {
+            background: var(--light); overflow: hidden;
+            cursor: pointer; transition: all 0.3s ease;
+            border: 1px solid var(--border); position: relative;
+        }
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+        .product-overlay-home {
+            position: absolute; inset: 0;
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.95), rgba(26, 37, 64, 0.95));
+            display: flex; align-items: center; justify-content: center;
+            padding: 2rem; text-align: center;
+            opacity: 0; transition: opacity 0.4s ease;
+            z-index: 10;
+        }
+        .product-card:hover .product-overlay-home { opacity: 1; }
+        .product-overlay-text-home {
+            color: white; font-size: 0.9rem;
+            line-height: 1.6; font-weight: 300;
+        }
+        .product-image {
+            width: 100%; height: 280px;
+            background: linear-gradient(135deg, #f3f4f6, #e5e7eb);
+            display: flex; align-items: center; justify-content: center;
+            overflow: hidden; position: relative;
+        }
+        .product-image img {
+            width: 100%; height: 100%; object-fit: cover;
+        }
+        .product-info { padding: 1.5rem; }
+        .product-category {
+            color: var(--primary); font-size: 0.75rem;
+            font-weight: 600; letter-spacing: 0.1rem;
+            text-transform: uppercase; margin-bottom: 0.5rem; display: block;
+        }
+        .product-title {
+            font-size: 1.3rem; color: var(--secondary);
+            margin-bottom: 0.5rem; font-weight: 600;
+            letter-spacing: -0.01em;
+        }
+        .product-description {
+            font-size: 0.9rem; color: #6b7280;
+            line-height: 1.6; font-weight: 300;
+        }
+
+        /* FOOTER */
+        footer {
+            background: var(--white); border-top: 1px solid var(--border);
+            padding: 4rem 2rem 2rem;
+        }
+        .footer-container { max-width: 1400px; margin: 0 auto; }
+        .footer-top {
+            display: grid; grid-template-columns: 1fr 1fr;
+            gap: 4rem; margin-bottom: 4rem;
+        }
+        .footer-contact h3 {
+            font-size: 1.5rem; color: var(--secondary);
+            margin-bottom: 1rem; letter-spacing: -0.01em;
+        }
+        .footer-item { display: flex; gap: 1rem; margin-bottom: 2rem; }
+        .footer-icon {
+            width: 50px; height: 50px;
+            background: rgba(212, 175, 55, 0.1);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.2rem; flex-shrink: 0;
+        }
+        .footer-text h5 {
+            font-size: 0.85rem; font-weight: 700;
+            color: var(--secondary); text-transform: uppercase;
+            letter-spacing: 0.1rem; margin-bottom: 0.5rem;
+        }
+        .footer-text p {
+            color: #6b7280; font-size: 0.9rem;
+            font-weight: 300; margin: 0;
+        }
+        .footer-form h4 {
+            font-size: 1.3rem; color: var(--secondary);
+            margin-bottom: 1.5rem; letter-spacing: -0.01em;
+        }
+        .form-group {
+            display: grid; grid-template-columns: 1fr 1fr;
+            gap: 1rem; margin-bottom: 1rem;
+        }
+        .form-group.full { grid-template-columns: 1fr; }
+        input, textarea {
+            padding: 0.75rem; border: 1px solid var(--border);
+            background: #f3f4f6; font-family: inherit;
+            font-size: 0.9rem; transition: all 0.3s ease;
+        }
+        input:focus, textarea:focus {
+            outline: none; border-color: var(--primary);
+            background: var(--white); box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.1);
+        }
+        textarea { resize: none; min-height: 120px; }
+        .footer-bottom {
+            display: flex; justify-content: center;
+            align-items: center; flex-direction: column;
+            border-top: 1px solid var(--border);
+            padding-top: 2rem; font-size: 0.85rem; color: #6b7280;
+            gap: 1rem; text-align: center;
+        }
+        @media (max-width: 768px) {
+            .footer-top { grid-template-columns: 1fr; }
+            .form-group { grid-template-columns: 1fr; }
+            .footer-bottom { flex-direction: column; gap: 1rem; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+    <!-- NAVBAR -->
+    <nav id="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <img src="https://i.ibb.co/cKWxJgmH/m-removebg-preview.png" alt="Marvion Exim Logo">
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="products.html">Products</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><button class="enquire-btn" onclick="document.location.href='contact.html'">Enquire Now</button></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero" id="home">
+        <video autoplay loop muted playsinline preload="metadata">
+            <source src="https://www.mudraglobal.com/wp-content/uploads/2020/12/16september40secsvideo-low-size.mp4" type="video/mp4">
+        </video>
+        
+        <div class="hero-content">
+            <div class="hero-wrapper">
+                <div class="hero-badge" id="hero-subtitle">Where Art Meets Precision</div>
+                
+                <div class="carousel-wrapper">
+                    <div class="carousel-item active">
+                        <h1>Exquisite Craftsmanship</h1>
+                        <p>Discover the pinnacle of design with our premium ceramic collections.</p>
+                    </div>
+                    <div class="carousel-item">
+                        <h1>Global Excellence</h1>
+                        <p>Connecting the world with superior quality and reliable logistics.</p>
+                    </div>
+                    <div class="carousel-item">
+                        <h1>Vitrified Perfection</h1>
+                        <p>Engineered for durability without compromising on elegance.</p>
+                    </div>
+                    <div class="carousel-item">
+                        <h1>Sanitary Luxury</h1>
+                        <p>Modern designs that transform bathrooms into personal sanctuaries.</p>
+                    </div>
+                    <div class="carousel-item">
+                        <h1>Architectural Solutions</h1>
+                        <p>Comprehensive range of roofing and construction materials.</p>
+                    </div>
+                    <div class="carousel-item">
+                        <h1>Innovative Surfaces</h1>
+                        <p>State-of-the-art manufacturing for next-generation spaces.</p>
+                    </div>
+                    <div class="carousel-item">
+                        <h1>Sustainable Manufacturing</h1>
+                        <p>Committed to a greener future through responsible practices.</p>
+                    </div>
+                    <div class="carousel-item">
+                        <h1>Custom Creations</h1>
+                        <p>Bespoke designs to meet specific project requirements.</p>
+                    </div>
+                    <div class="carousel-item">
+                        <h1>Timeless Elegance</h1>
+                        <p>Styles that transcend trends and endure for generations.</p>
+                    </div>
+                    <div class="carousel-item">
+                        <h1>Marvion Assurance</h1>
+                        <p>Rigorous quality control for flawless finishes every time.</p>
+                    </div>
+                </div>
+
+                <div class="hero-buttons">
+                    <button class="btn btn-primary" onclick="document.location.href='products.html'">Explore Collections</button>
+                    <button class="btn btn-secondary" onclick="document.location.href='contact.html'">Contact Us →</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="progress-indicators" id="progress-indicators"></div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="about" id="about">
+        <div class="about-container">
+            <div class="about-content fade-in">
+                <h2>Redefining Luxury Through Timeless Innovation</h2>
+                <p>At Marvion Exim, we don't just manufacture tiles; we create surfaces that define lifestyles. With a legacy rooted in craftsmanship and a vision set on the future, we bring the finest ceramic artistry to the global market.</p>
+                <p>Our state-of-the-art manufacturing facilities utilize the latest Italian technology to ensure every slab, every tile, and every surface meets the highest international standards of quality and aesthetics.</p>
+            </div>
+            <div class="stats" id="stats-container">
+                <div class="stat scale-in">
+                    <div class="stat-number" data-target="25">0</div>
+                    <div class="stat-label">Years Experience</div>
+                </div>
+                <div class="stat scale-in">
+                    <div class="stat-number" data-target="50">0</div>
+                    <div class="stat-label">Countries Exported</div>
+                </div>
+                <div class="stat scale-in">
+                    <div class="stat-number" data-target="1000">0</div>
+                    <div class="stat-label">Designs Available</div>
+                </div>
+                <div class="stat scale-in">
+                    <div class="stat-number">ISO</div>
+                    <div class="stat-label">Certified Quality</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRODUCTS PREVIEW -->
+    <section class="products" id="products">
+        <div class="section-header fade-in">
+            <span class="section-label">Our Collections</span>
+            <h2 class="section-title">Curated for Perfection</h2>
+        </div>
+        
+        <div class="products-grid" id="products-grid">
+            <div class="product-card fade-in" onclick="document.location.href='products.html'">
+                <div class="product-image">
+                    <img src="attached_assets/generated_images/vitrified_tiles_product_shot.png" alt="Vitrified Tiles">
+                    <div class="product-overlay-home"><div class="product-overlay-text-home">High-strength, non-porous flooring tiles designed for superior durability and elegance.</div></div>
+                </div>
+                <div class="product-info">
+                    <span class="product-category">Premium Flooring</span>
+                    <h3 class="product-title">Vitrified Tiles</h3>
+                    <p class="product-description">Premium quality with lasting performance.</p>
+                </div>
+            </div>
+            <div class="product-card fade-in" onclick="document.location.href='products.html'">
+                <div class="product-image">
+                    <img src="attached_assets/generated_images/roofing_tiles_product_shot.png" alt="Roofing Tiles">
+                    <div class="product-overlay-home"><div class="product-overlay-text-home">Weather-resistant roofing solutions combining aesthetic appeal with maximum protection.</div></div>
+                </div>
+                <div class="product-info">
+                    <span class="product-category">Exterior Protection</span>
+                    <h3 class="product-title">Roofing Tiles</h3>
+                    <p class="product-description">Durable and weather-resistant.</p>
+                </div>
+            </div>
+            <div class="product-card fade-in" onclick="document.location.href='products.html'">
+                <div class="product-image">
+                    <img src="attached_assets/generated_images/sanitary_ware_product_shot.png" alt="Sanitaryware">
+                    <div class="product-overlay-home"><div class="product-overlay-text-home">Contemporary bathroom fixtures engineered for modern wellness spaces.</div></div>
+                </div>
+                <div class="product-info">
+                    <span class="product-category">Bath & Wellness</span>
+                    <h3 class="product-title">Sanitaryware</h3>
+                    <p class="product-description">Ergonomic designs for modern bathrooms.</p>
+                </div>
+            </div>
+            <div class="product-card fade-in" onclick="document.location.href='products.html'">
+                <div class="product-image">
+                    <img src="attached_assets/generated_images/bathroom_accessories_product_shot.png" alt="Bathroom Accessories">
+                    <div class="product-overlay-home"><div class="product-overlay-text-home">Premium chrome and steel fittings that complete your bathroom aesthetic elegantly.</div></div>
+                </div>
+                <div class="product-info">
+                    <span class="product-category">Finishing Touches</span>
+                    <h3 class="product-title">Bathroom Accessories</h3>
+                    <p class="product-description">Premium fittings to complete the look.</p>
+                </div>
+            </div>
+            <div class="product-card fade-in" onclick="document.location.href='products.html'">
+                <div class="product-image">
+                    <img src="attached_assets/generated_images/tiles_chemical_product_shot.png" alt="Tiles Chemical">
+                    <div class="product-overlay-home"><div class="product-overlay-text-home">Advanced adhesives and grouts specifically formulated for lasting bonds.</div></div>
+                </div>
+                <div class="product-info">
+                    <span class="product-category">Installation Solutions</span>
+                    <h3 class="product-title">Tiles Chemical</h3>
+                    <p class="product-description">Advanced adhesives and grouts.</p>
+                </div>
+            </div>
+            <div class="product-card fade-in" onclick="document.location.href='products.html'">
+                <div class="product-image">
+                    <img src="attached_assets/generated_images/frp_manhole_cover_product_shot.png" alt="FRP Manhole Cover">
+                    <div class="product-overlay-home"><div class="product-overlay-text-home">Lightweight fiberglass-reinforced polymer covers offering superior corrosion resistance.</div></div>
+                </div>
+                <div class="product-info">
+                    <span class="product-category">Infrastructure</span>
+                    <h3 class="product-title">FRP Manhole Cover</h3>
+                    <p class="product-description">Corrosion-resistant utility covers.</p>
+                </div>
+            </div>
+            <div class="product-card fade-in" onclick="document.location.href='products.html'">
+                <div class="product-image">
+                    <img src="attached_assets/generated_images/crockery_product_shot.png" alt="Crockery">
+                    <div class="product-overlay-home"><div class="product-overlay-text-home">Fine bone china tableware crafted for exquisite dining experiences with elegance.</div></div>
+                </div>
+                <div class="product-info">
+                    <span class="product-category">Dining Elegance</span>
+                    <h3 class="product-title">Crockery</h3>
+                    <p class="product-description">Fine bone china tableware.</p>
+                </div>
+            </div>
+            <div class="product-card fade-in" onclick="document.location.href='products.html'">
+                <div class="product-image">
+                    <img src="attached_assets/generated_images/louvers_panel_product_shot.png" alt="Louvers Panel">
+                    <div class="product-overlay-home"><div class="product-overlay-text-home">Modern ventilation and privacy panels balancing architectural aesthetics.</div></div>
+                </div>
+                <div class="product-info">
+                    <span class="product-category">Architectural</span>
+                    <h3 class="product-title">Louvers Panel</h3>
+                    <p class="product-description">Modern ventilation solutions.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-top">
+                <div class="footer-contact fade-in">
+                    <div style="width: 80px; height: 80px; margin-bottom: 1rem;">
+                        <img src="https://i.ibb.co/cKWxJgmH/m-removebg-preview.png" alt="Logo" style="width: 100%; height: 100%; object-fit: contain;">
+                    </div>
+                    <h3>Marvion Exim</h3>
+                    <p style="font-size: 0.75rem; letter-spacing: 0.15rem; text-transform: uppercase; color: #9ca3af; margin-bottom: 2rem;">Import Export & Manufacturing</p>
+
+                    <div class="footer-item">
+                        <div class="footer-icon">📍</div>
+                        <div class="footer-text">
+                            <h5>Address</h5>
+                            <p>8A National Highway, Morbi, Gujarat, India</p>
+                        </div>
+                    </div>
+
+                    <div class="footer-item">
+                        <div class="footer-icon">📞</div>
+                        <div class="footer-text">
+                            <h5>Phone</h5>
+                            <p>+91 63518 63517<br>+91 91041 41300</p>
+                        </div>
+                    </div>
+
+                    <div class="footer-item">
+                        <div class="footer-icon">✉️</div>
+                        <div class="footer-text">
+                            <h5>Email</h5>
+                            <p>info@marvionexim.com</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="footer-form fade-in">
+                    <h4>Get in Touch</h4>
+                    <form onsubmit="handleFormSubmit(event)">
+                        <div class="form-group">
+                            <input type="text" placeholder="Your Name" required>
+                            <input type="email" placeholder="Your Email" required>
+                        </div>
+                        <div class="form-group full">
+                            <input type="text" placeholder="Subject" required>
+                        </div>
+                        <div class="form-group full">
+                            <textarea placeholder="Message" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">Send Message</button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p style="font-size: 0.9rem; color: var(--primary); font-weight: 600; letter-spacing: 0.15em;">⚓ SHIPPING THE FUTURE</p>
+                <div style="display: flex; gap: 1rem; color: var(--primary); justify-content: center;">
+                    <a href="#" style="text-decoration: none; color: inherit;">f</a>
+                    <a href="#" style="text-decoration: none; color: inherit;">in</a>
+                    <a href="#" style="text-decoration: none; color: inherit;">tw</a>
+                </div>
+                <p style="font-size: 0.85rem; color: #6b7280;">&copy; 2025 Marvion Exim. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // CAROUSEL
+        const slides = [
+            { subtitle: "Where Art Meets Precision" },
+            { subtitle: "Exporting to 50+ Countries" },
+            { subtitle: "Strength in Every Slab" },
+            { subtitle: "Redefining Wellness Spaces" },
+            { subtitle: "Building the Future" },
+            { subtitle: "Technology & Design" },
+            { subtitle: "Eco-Friendly Production" },
+            { subtitle: "Tailored to Your Vision" },
+            { subtitle: "Classic & Contemporary" },
+            { subtitle: "Quality You Can Trust" }
+        ];
+
+        let currentSlide = 0;
+        const carouselWrapper = document.querySelector('.carousel-wrapper');
+        const heroSubtitle = document.getElementById('hero-subtitle');
+        const navbar = document.getElementById('navbar');
+        const indicatorsContainer = document.getElementById('progress-indicators');
+
+        function initIndicators() {
+            slides.forEach((_, index) => {
+                const dot = document.createElement('button');
+                dot.className = 'progress-dot';
+                if (index === 0) dot.classList.add('active');
+                dot.addEventListener('click', () => goToSlide(index));
+                indicatorsContainer.appendChild(dot);
+            });
+        }
+
+        function updateCarousel() {
+            const items = carouselWrapper.querySelectorAll('.carousel-item');
+            items.forEach((item, index) => {
+                item.classList.remove('active');
+                if (index === currentSlide) {
+                    item.classList.add('active');
+                }
+            });
+            
+            heroSubtitle.textContent = slides[currentSlide].subtitle;
+            
+            document.querySelectorAll('.progress-dot').forEach((dot, index) => {
+                dot.classList.toggle('active', index === currentSlide);
+            });
+        }
+
+        function nextSlide() {
+            currentSlide = (currentSlide + 1) % slides.length;
+            updateCarousel();
+        }
+
+        function goToSlide(index) {
+            currentSlide = index;
+            updateCarousel();
+        }
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        setInterval(nextSlide, 5000);
+        initIndicators();
+        updateCarousel();
+
+        // SCROLL ANIMATIONS
+        const observerOptions = {
+            threshold: 0.2,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animation = '';
+                    if (entry.target.classList.contains('fade-in')) {
+                        entry.target.style.animation = 'fadeIn 0.8s ease-out forwards';
+                    } else if (entry.target.classList.contains('slide-in-left')) {
+                        entry.target.style.animation = 'slideInLeft 0.8s ease-out forwards';
+                    } else if (entry.target.classList.contains('slide-in-right')) {
+                        entry.target.style.animation = 'slideInRight 0.8s ease-out forwards';
+                    } else if (entry.target.classList.contains('scale-in')) {
+                        entry.target.style.animation = 'scaleIn 0.8s ease-out forwards';
+                    }
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in, .slide-in-left, .slide-in-right, .scale-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // PAGE LOAD ANIMATION
+        window.addEventListener('load', function() {
+            document.body.classList.add('loaded');
+        });
+
+        // COUNTER ANIMATION
+        function animateCounter(element, target) {
+            let current = 0;
+            const increment = target / 30;
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= target) {
+                    element.textContent = target + '+';
+                    clearInterval(timer);
+                } else {
+                    element.textContent = Math.floor(current) + '+';
+                }
+            }, 30);
+        }
+
+        const statsObserver = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const statNumbers = entry.target.querySelectorAll('[data-target]');
+                    statNumbers.forEach(el => {
+                        const target = parseInt(el.getAttribute('data-target'));
+                        animateCounter(el, target);
+                    });
+                    statsObserver.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        const statsContainer = document.getElementById('stats-container');
+        if (statsContainer) statsObserver.observe(statsContainer);
+
+        // PRODUCT CARD STAGGER
+        const productCards = document.querySelectorAll('.product-card');
+        productCards.forEach((card, index) => {
+            card.style.animationDelay = `${index * 0.1}s`;
+        });
+
+        function handleFormSubmit(event) {
+            event.preventDefault();
+            alert('Thank you for your message! We will get back to you soon.');
+            event.target.reset();
+        }
+    </script>
+</body>
+</html>
